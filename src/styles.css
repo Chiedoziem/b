@@ -1,0 +1,243 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: 0 18px 40px -12px rgba(0,0,0,0.8);
+  --shadow-glow-alpha: 0 0 24px rgba(255,255,255,0.15);
+  --shadow-glow-volt: 0 0 24px rgba(255,255,255,0.15);
+  --shadow-glow-violet: 0 0 28px rgba(255,255,255,0.15);
+
+  --color-ink-950: #000000;
+  --color-ink-900: #0a0a0a;
+  --color-ink-850: #111111;
+  --color-ink-800: #1a1a1a;
+  --color-ink-700: #222222;
+  --color-ink-600: #2a2a2a;
+  --color-ink-500: #333333;
+
+  --animate-sheen: sheen 4.5s ease-in-out infinite;
+  --animate-dust: dust 2.4s ease-out infinite;
+  --animate-slideInRight: slideInRight 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  --animate-waveBar: waveBar 0.9s ease-in-out infinite;
+  --animate-floatUp: floatUp 0.4s ease-out both;
+  --animate-modalEnter: modalEnter 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  --animate-pageEnter: pageEnter 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  --animate-fadeIn: fadeIn 0.3s ease-out both;
+  --animate-slideUp: slideUp 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  --animate-swipeInRight: swipeInRight 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  --animate-swipeInLeft: swipeInLeft 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  --animate-dashboardFadeIn: dashboardFadeIn 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  --animate-bootFadeOut: bootFadeOut 0.55s ease-in forwards;
+  --animate-bootGlow: bootGlow 1.8s ease-out both;
+  --animate-bootProgress: bootProgress 1.8s ease-out both;
+}
+
+:root {
+  color-scheme: dark;
+  font-size: 17px;
+  --accent: #22d3ee;
+  --app-bg: #000000;
+  --app-fg: #e2e8f0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --app-bg: #f4f5f7;
+  --app-fg: #0a0a0a;
+}
+
+:root[data-density="compact"] { font-size: 15px; }
+:root[data-density="comfy"]   { font-size: 17px; }
+:root[data-density="spacious"]{ font-size: 19px; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 25%, transparent), 0 0 30px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+.sheen-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sheen-layer::after {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), rgba(255,255,255,0.20), rgba(255,255,255,0.10), transparent);
+  filter: blur(2px); animation: sheen 4.5s ease-in-out infinite;
+}
+
+.crt-warp { border-radius: 18px; box-shadow: inset 0 0 60px rgba(0,0,0,0.6), inset 0 0 120px rgba(0,0,0,0.4); }
+.crt-scanlines {
+  background-image: repeating-linear-gradient(to bottom,
+    rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.22) 3px, rgba(0,0,0,0) 4px);
+}
+.crt-bloom { box-shadow: inset 0 0 80px rgba(255,255,255,0.03); }
+
+.phosphor {
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 6px rgba(255,220,150,0.55), 0 0 14px rgba(255,180,80,0.3);
+}
+
+.glass-pill { background: rgba(255,255,255,0.07); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.12); }
+.frost-glass { backdrop-filter: blur(24px) saturate(0.8); background: rgba(0,0,0,0.58); }
+.boot-noise {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.045) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 35%, rgba(255,255,255,0.04) 0 1px, transparent 1px),
+    radial-gradient(circle at 30% 80%, rgba(255,255,255,0.03) 0 1px, transparent 1px);
+  background-size: 18px 18px, 24px 24px, 30px 30px;
+}
+.boot-vignette {
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.82) 100%);
+}
+
+[data-theme="light"] .frost-glass { background: rgba(255,255,255,0.78); color: #0a0a0a; }
+[data-theme="light"] .glass-pill { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.12); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.sparkline path { stroke-dasharray: 120; animation: sparkline 1.2s ease-out forwards; }
+
+@keyframes spin-border { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.animated-select-border { border-radius: inherit; overflow: hidden; }
+.animated-select-border::before {
+  content: ''; position: absolute; inset: -3px; border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0deg,
+    color-mix(in oklab, var(--accent) 90%, white) 60deg, transparent 120deg,
+    transparent 180deg, color-mix(in oklab, var(--accent) 70%, white) 240deg,
+    transparent 300deg, transparent 360deg);
+  animation: spin-border 0.6s linear forwards; z-index: 21;
+}
+.animated-select-border::after {
+  content: ''; position: absolute; inset: 2px; border-radius: inherit;
+  background: transparent; z-index: 22;
+}
+
+.accent-bg   { background-color: var(--accent); }
+.accent-text { color: var(--accent); }
+.accent-ring { box-shadow: 0 0 0 2px var(--accent); }
+.accent-border { border-color: var(--accent); }
+
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  60%, 100% { transform: translateX(220%) skewX(-18deg); }
+}
+@keyframes dust {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+@keyframes slideInRight {
+  0% { transform: translateX(40px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes waveBar {
+  0%,100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes sparkline {
+  0% { stroke-dashoffset: 120; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes modalEnter {
+  0% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes pageEnter {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes swipeInRight {
+  0% { opacity: 0; transform: translateX(48px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes swipeInLeft {
+  0% { opacity: 0; transform: translateX(-48px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes dashboardFadeIn {
+  0% { opacity: 0; transform: scale(0.985); filter: blur(10px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes bootFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes bootGlow {
+  0% { opacity: 0.7; background: radial-gradient(circle at center, color-mix(in oklab, var(--accent) 18%, transparent), transparent 60%); }
+  100% { opacity: 0; background: radial-gradient(circle at center, color-mix(in oklab, var(--accent) 2%, transparent), transparent 70%); }
+}
+@keyframes bootProgress {
+  0% { width: 0%; }
+  35% { width: 38%; }
+  78% { width: 84%; }
+  100% { width: 100%; }
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+/* Resume CTA: white pill, swaps to accent color on hover/focus */
+.resume-btn { transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease; }
+.resume-btn:hover, .resume-btn:focus-visible {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 60%, transparent), 0 0 24px color-mix(in oklab, var(--accent) 55%, transparent);
+  transform: scale(1.04);
+}
+
+/* Generic outlined buttons: border + ring switch to accent on hover/focus */
+.accent-hover:hover, .accent-hover:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+/* Any bordered card/button ring on hover uses accent */
+.accent-ring-hover:hover, .accent-ring-hover:focus-within {
+  box-shadow: 0 0 0 3px var(--accent), 0 0 36px color-mix(in oklab, var(--accent) 55%, transparent);
+  border-color: var(--accent);
+}
+
+
+
+
+
+
